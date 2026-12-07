@@ -8,8 +8,6 @@ function buildArguments(options?: Options): string[] {
 
   const {
     patterns,
-    codeStyle,
-    disabledRules,
     format,
     ignoreAutocorrectFailures,
     limit,
@@ -17,21 +15,12 @@ function buildArguments(options?: Options): string[] {
     reporter,
     ruleset,
     editorconfig,
-    experimental,
     baseline,
     logLevel,
   } = options;
 
   if (logLevel !== undefined) {
     args.push(`--log-level=${logLevel}`);
-  }
-
-  if (codeStyle !== undefined) {
-    args.push(`--code-style=${codeStyle}`);
-  }
-
-  if (disabledRules !== undefined && disabledRules.length > 0) {
-    args.push(`--disabled_rules=${disabledRules.join(',')}`);
   }
 
   if (format === true) {
@@ -60,10 +49,6 @@ function buildArguments(options?: Options): string[] {
 
   if (editorconfig !== undefined) {
     args.push(`--editorconfig=${editorconfig}`);
-  }
-
-  if (experimental === true) {
-    args.push('--experimental');
   }
 
   if (baseline !== undefined) {

@@ -8,7 +8,6 @@ function setEnvVars(input?: { [key: string]: string }) {
     'ktlint-version': '1.8.0',
     limit: '',
     'ignore-autocorrect-failures': '',
-    'disabled-rules': '',
     patterns: '',
     ...input,
   };
@@ -164,66 +163,6 @@ describe('parseInput', () => {
       setEnvVars({ patterns: 'a\nb\n   \nc' });
       const { patterns } = parseInput();
       expect(patterns).toStrictEqual(['a', 'b', 'c']);
-    });
-  });
-
-  describe('code-style', () => {
-    test('undefined', () => {
-      setEnvVars({ 'code-style': '' });
-      const { codeStyle } = parseInput();
-      expect(codeStyle).toBeUndefined();
-    });
-
-    test('valid', () => {
-      setEnvVars({ 'code-style': 'ktlint_official' });
-      const { codeStyle } = parseInput();
-      expect(codeStyle).toEqual('ktlint_official');
-    });
-  });
-
-  describe('disabled_rules', () => {
-    test('undefined', () => {
-      setEnvVars({ 'disabled-rules': '' });
-      setEnvVars({ disabled_rules: '' });
-      const { disabledRules } = parseInput();
-      expect(disabledRules).toBeUndefined();
-    });
-
-    test('empty', () => {
-      setEnvVars({ 'disabled-rules': '' });
-      setEnvVars({ disabled_rules: '\n   \n' });
-      const { disabledRules } = parseInput();
-      expect(disabledRules).toBeUndefined();
-    });
-
-    test('valid', () => {
-      setEnvVars({ 'disabled-rules': '' });
-      setEnvVars({ disabled_rules: 'a\nb\n   \nc' });
-      const { disabledRules } = parseInput();
-      expect(disabledRules).toStrictEqual(['a', 'b', 'c']);
-    });
-  });
-
-  describe('disabled-rules', () => {
-    test('undefined', () => {
-      setEnvVars({ disabled_rules: '' });
-      setEnvVars({ 'disabled-rules': '' });
-      const { disabledRules } = parseInput();
-      expect(disabledRules).toBeUndefined();
-    });
-
-    test('empty', () => {
-      setEnvVars({ disabled_rules: '' });
-      setEnvVars({ 'disabled-rules': '\n   \n' });
-      const { disabledRules } = parseInput();
-      expect(disabledRules).toBeUndefined();
-    });
-
-    test('valid', () => {
-      setEnvVars({ disabled_rules: '' });
-      setEnvVars({ 'disabled-rules': 'a\nb\n   \nc' });
-      const { disabledRules } = parseInput();
-      expect(disabledRules).toStrictEqual(['a', 'b', 'c']);
     });
   });
 });
