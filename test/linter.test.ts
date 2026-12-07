@@ -14,8 +14,6 @@ describe('#linter', () => {
     });
     test('all arguments', () => {
       const options: Options = {
-        codeStyle: 'testCodeStyle',
-        disabledRules: ['testRule'],
         format: true,
         limit: 10,
         ignoreAutocorrectFailures: true,
@@ -23,17 +21,14 @@ describe('#linter', () => {
         reporter: ['testReporter'],
         ruleset: 'testRuleset',
         editorconfig: 'testEditorconfig',
-        experimental: true,
         baseline: 'testBaseline',
         logLevel: 'info',
         patterns: ['testPattern'],
       };
       const args = buildArguments(options);
 
-      expect(args.length).toStrictEqual(13);
+      expect(args.length).toStrictEqual(10);
       expect(args).toContain('testPattern');
-      expect(args).toContain('--code-style=testCodeStyle');
-      expect(args).toContain('--disabled_rules=testRule');
       expect(args).toContain('--format');
       expect(args).toContain('--limit=10');
       expect(args).toContain('--ignore-autocorrect-failures');
@@ -41,7 +36,6 @@ describe('#linter', () => {
       expect(args).toContain('--reporter=testReporter');
       expect(args).toContain('--ruleset=testRuleset');
       expect(args).toContain('--editorconfig=testEditorconfig');
-      expect(args).toContain('--experimental');
       expect(args).toContain('--baseline=testBaseline');
       expect(args).toContain('--log-level=info');
     });

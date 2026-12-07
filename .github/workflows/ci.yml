@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -18,12 +18,12 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
 
@@ -45,7 +45,7 @@ jobs:
       - name: check dist is up-to-date
         run: git diff --name-only --quiet --ignore-cr-at-eol --ignore-space-at-eol -- dist/index.js
 
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@v7.1.1
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
@@ -54,15 +54,16 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+        ktlint-version: ['1.8.0', '2.0.0']
 
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: 'temurin'
           java-version: '21'
@@ -82,6 +83,7 @@ jobs:
         uses: ./
         continue-on-error: true
         with:
+          ktlint-version: ${{ matrix.ktlint-version }}
           patterns: test/e2e/**/*.kt
 
       - name: check clean code passed
@@ -95,7 +97,7 @@ jobs:
           cat > test/e2e/Violation.kt <<'EOF'
           package example
 
-          val question = 42;
+          val question=42
           EOF
 
       - name: violation fails
@@ -103,6 +105,7 @@ jobs:
         uses: ./
         continue-on-error: true
         with:
+          ktlint-version: ${{ matrix.ktlint-version }}
           patterns: test/e2e/**/*.kt
           level: none
 

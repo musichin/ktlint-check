@@ -1,7 +1,5 @@
 interface Options {
   patterns?: string[];
-  codeStyle?: string;
-  disabledRules?: string[];
   format?: boolean;
   ignoreAutocorrectFailures?: boolean;
   limit?: number;
@@ -9,7 +7,6 @@ interface Options {
   reporter?: string[];
   ruleset?: string;
   editorconfig?: string;
-  experimental?: boolean;
   baseline?: string;
   logLevel?: string;
 }

@@ -112,7 +112,6 @@ function parseInput(): Input {
   const level = getLevel();
 
   const patterns = getList('patterns');
-  const codeStyle = getString('code-style');
   const format = getBoolean('format');
   const ignoreAutocorrectFailures = getBoolean('ignore-autocorrect-failures');
   const limit = getInteger('limit');
@@ -120,11 +119,8 @@ function parseInput(): Input {
   const reporter = getList('reporter');
   const ruleset = getString('ruleset');
   const editorconfig = getString('editorconfig');
-  const experimental = getBoolean('experimental');
   const baseline = getString('baseline');
   const logLevel = getString('log-level');
-
-  const disabledRules = getList('disabled-rules') ?? getList('disabled_rules'); // deprecated
 
   return {
     ktlintVersion,
@@ -132,8 +128,6 @@ function parseInput(): Input {
     level,
 
     patterns,
-    codeStyle,
-    disabledRules,
     format,
     ignoreAutocorrectFailures,
     limit,
@@ -141,7 +135,6 @@ function parseInput(): Input {
     reporter,
     ruleset,
     editorconfig,
-    experimental,
     baseline,
     logLevel,
   };

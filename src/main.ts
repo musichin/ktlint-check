@@ -15,7 +15,7 @@ async function check(input: Input) {
   const { ktlintVersion, ktlintSha256, level } = input;
 
   const linterTool = await installLinter(ktlintVersion, ktlintSha256);
-  const reporterTool = await installReporter();
+  const reporterTool = await installReporter(ktlintVersion);
   const reporter = createReporter(reporterTool, level);
   const options: Options = {
     ...input,
